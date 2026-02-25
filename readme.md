@@ -7,10 +7,7 @@ Windows:
 python -m venv venv
 .\venv\Scripts\activate
 
-Linux/Mac:
 
-python3 -m venv venv
-source venv/bin/activate
  Установите зависимости
 
 После активации виртуального окружения установите все зависимости проекта:
@@ -124,3 +121,4 @@ DB_HOST=localhost
 DB_PORT=5432    
 
 так же вот такой файл .env нужно будет создать и связать с вашей бд
+
