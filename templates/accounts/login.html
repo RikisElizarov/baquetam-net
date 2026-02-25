@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Вход — Банкетам.Нет{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1 class="h1">Вход</h1>
+
+    <!-- Слайдер с автоматической сменой слайдов -->
+    <div class="slider" data-slider>
+      <button class="slider__btn" data-prev type="button" aria-label="Назад">‹</button>
+
+      <div class="slider__frame">
+        <img class="slider__img is-active" src="{% static 'img/slide1.jpg' %}" alt="Слайд 1">
+        <img class="slider__img" src="{% static 'img/slide2.jpg' %}" alt="Слайд 2">
+        <img class="slider__img" src="{% static 'img/slide3.jpg' %}" alt="Слайд 3">
+      </div>
+
+      <button class="slider__btn" data-next type="button" aria-label="Вперёд">›</button>
+    </div>
+
+    <!-- Форма для входа -->
+    <form class="form" method="post">
+      {% csrf_token %}
+      
+      <!-- Поле для логина -->
+      <label class="field">
+        <span class="field__label">Логин</span>
+        <input class="input" name="login" required>
+      </label>
+
+      <!-- Поле для пароля -->
+      <label class="field">
+        <span class="field__label">Пароль</span>
+        <input class="input" name="password" type="password" required>
+      </label>
+
+      <!-- Кнопка отправки формы -->
+      <button class="btn btn--primary" type="submit">Войти</button>
+
+      <!-- Ошибки авторизации -->
+      {% if error_message %}
+        <p class="error-message">{{ error_message }}</p>
+      {% endif %}
+
+      <!-- Ссылка для перехода к регистрации -->
+      <p class="muted">
+        Нет аккаунта? <a href="{% url 'register' %}">Зарегистрируйтесь</a>
+      </p>
+    </form>
+  </section>
+
+  <script>
+    // Скрипт для слайдера с автоматической сменой слайдов каждые 3 секунды
+    let sliderImages = document.querySelectorAll('.slider__img');
+    let currentIndex = 0;
+
+    function changeSlide() {
+      sliderImages[currentIndex].classList.remove('is-active');
+      currentIndex = (currentIndex + 1) % sliderImages.length;
+      sliderImages[currentIndex].classList.add('is-active');
+    }
+
+    setInterval(changeSlide, 3000); // меняем слайд каждые 3 секунды
+  </script>
+{% endblock %}

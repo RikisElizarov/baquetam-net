@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Мои заявки — Банкетам.Нет{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <div class="row row--between">
+      <h1 class="h1">Мои заявки</h1>
+      <a class="btn btn--primary" href="{% url 'order_create' %}">+ Новая заявка</a>
+    </div>
+
+    {% if orders %}
+      <div class="list">
+        {% for o in orders %}
+          <article class="item">
+            <div class="item__top">
+              <div class="badge">{{ o.get_status_display }}</div>
+              <div class="muted">#{{ o.id }} · {{ o.created_at|date:"d.m.Y H:i" }}</div>
+            </div>
+
+            <div class="item__title">
+              {% if o.is_other_service %}
+                Иная услуга: {{ o.other_service_text }}
+              {% else %}
+                {{ o.service.name }}
+              {% endif %}
+            </div>
+
+            <div class="item__meta">
+              <div><b>Адрес:</b> {{ o.address }}</div>
+              <div><b>Дата/время:</b> {{ o.desired_dt|date:"d.m.Y H:i" }}</div>
+              <div><b>Оплата:</b> {{ o.get_pay_type_display }}</div>
+              {% if o.status == "CANCELED" %}
+                <div class="warn"><b>Причина отмены:</b> {{ o.cancel_reason }}</div>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">Заявок пока нет. Создайте первую 👇</p>
+      <a class="btn btn--primary" href="{% url 'order_create' %}">Создать заявку</a>
+    {% endif %}
+  </section>
+{% endblock %}

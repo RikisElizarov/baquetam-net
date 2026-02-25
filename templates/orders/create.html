@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Новая заявка — Банкетам.Нет{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1 class="h1">Новая заявка</h1>
+
+    <form class="form" method="post">
+      {% csrf_token %}
+
+      
+      <label class="field">
+        <span class="field__label">ФИО (ваше имя и фамилия)</span>
+        {{ form.full_name }}
+        {% if form.full_name.errors %}<div class="err">{{ form.full_name.errors.0 }}</div>{% endif %}
+      </label>
+
+      
+      <label class="field">
+        <span class="field__label">Контактный телефон</span>
+        {{ form.phone }}
+        {% if form.phone.errors %}<div class="err">{{ form.phone.errors.0 }}</div>{% endif %}
+      </label>
+
+      
+      <label class="field">
+        <span class="field__label">Email (для связи)</span>
+        {{ form.email }}
+        {% if form.email.errors %}<div class="err">{{ form.email.errors.0 }}</div>{% endif %}
+      </label>
+
+      
+      <label class="field">
+        <span class="field__label">Адрес мероприятия</span>
+        {{ form.address }}
+        {% if form.address.errors %}<div class="err">{{ form.address.errors.0 }}</div>{% endif %}
+      </label>
+
+      
+      <label class="field">
+        <span class="field__label">Желаемая дата и время</span>
+        {{ form.desired_dt }}
+        {% if form.desired_dt.errors %}<div class="err">{{ form.desired_dt.errors.0 }}</div>{% endif %}
+      </label>
+
+      <div class="grid2">
+       
+        <label class="field">
+          <span class="field__label">Тип мероприятия</span>
+          {{ form.service }}
+          {% if form.service.errors %}<div class="err">{{ form.service.errors.0 }}</div>{% endif %}
+        </label>
+
+        
+        <label class="field field--check">
+          {{ form.is_other_service }}
+          <span class="field__label">Иная услуга</span>
+        </label>
+      </div>
+
+      
+      <label class="field" id="otherBox" style="display:none;">
+        <span class="field__label">Опишите другую услугу</span>
+        {{ form.other_service_text }}
+        {% if form.other_service_text.errors %}<div class="err">{{ form.other_service_text.errors.0 }}</div>{% endif %}
+      </label>
+
+      
+      <label class="field">
+        <span class="field__label">Способ оплаты</span>
+        {{ form.pay_type }}
+        {% if form.pay_type.errors %}<div class="err">{{ form.pay_type.errors.0 }}</div>{% endif %}
+      </label>
+
+      
+      <div class="row">
+        <button class="btn btn--primary" type="submit">Отправить заявку</button>
+        <a class="btn" href="{% url 'orders' %}">Назад</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const chk = document.getElementById("id_is_other_service");
+  const box = document.getElementById("otherBox");
+  function sync() { box.style.display = chk && chk.checked ? "block" : "none"; }
+  if (chk) { chk.addEventListener("change", sync); sync(); }
+</script>
+{% endblock %}

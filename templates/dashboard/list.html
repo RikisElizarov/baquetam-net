@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Админ — заявки{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <div class="row row--between">
+      <h1 class="h1">Админ: все заявки</h1>
+
+      <form method="get" class="row">
+        <select class="input" name="status">
+          <option value="">Все статусы</option>
+          <option value="NEW" {% if status == "NEW" %}selected{% endif %}>Новые</option>
+          <option value="IN_WORK" {% if status == "IN_WORK" %}selected{% endif %}>В работе</option>
+          <option value="DONE" {% if status == "DONE" %}selected{% endif %}>Выполнено</option>
+          <option value="CANCELED" {% if status == "CANCELED" %}selected{% endif %}>Отменено</option>
+        </select>
+        <button class="btn" type="submit">Фильтр</button>
+      </form>
+    </div>
+
+    {% if orders %}
+      <div class="list">
+        {% for o in orders %}
+          <article class="item">
+            <div class="item__top">
+              <div class="badge">{{ o.get_status_display }}</div>
+              <div class="muted">#{{ o.id }} · {{ o.created_at|date:"d.m.Y H:i" }}</div>
+            </div>
+
+            <div class="item__title">
+              {{ o.full_name }} · {{ o.phone }} · {{ o.email }}
+            </div>
+
+            <div class="item__meta">
+              <div><b>Адрес:</b> {{ o.address }}</div>
+              <div><b>Дата/время:</b> {{ o.desired_dt|date:"d.m.Y H:i" }}</div>
+              <div><b>Услуга:</b>
+                {% if o.is_other_service %}Иная — {{ o.other_service_text }}{% else %}{{ o.service.name }}{% endif %}
+              </div>
+              <div><b>Оплата:</b> {{ o.get_pay_type_display }}</div>
+
+              {% if o.status == "CANCELED" %}
+                <div class="warn"><b>Причина:</b> {{ o.cancel_reason }}</div>
+              {% endif %}
+            </div>
+
+            <form class="form form--inline" method="post" action="{% url 'admin_set_status' o.id %}">
+              {% csrf_token %}
+              <select class="input" name="status" required>
+                <option value="NEW" {% if o.status == "NEW" %}selected{% endif %}>Новая</option>
+                <option value="IN_WORK" {% if o.status == "IN_WORK" %}selected{% endif %}>В работе</option>
+                <option value="DONE" {% if o.status == "DONE" %}selected{% endif %}>Выполнено</option>
+                <option value="CANCELED" {% if o.status == "CANCELED" %}selected{% endif %}>Отменено</option>
+              </select>
+
+              <input class="input" name="cancel_reason" placeholder="Причина отмены (только если отмена)">
+
+              <button class="btn btn--primary" type="submit">Сохранить</button>
+            </form>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">Заявок пока нет.</p>
+    {% endif %}
+  </section>
+{% endblock %}

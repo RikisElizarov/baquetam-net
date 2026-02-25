@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — Банкетам.Нет{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1 class="h1">Регистрация</h1>
+
+    <form class="form" method="post">
+      {% csrf_token %}
+
+      <!-- Поле для логина -->
+      <label class="field">
+        <span class="field__label">Логин (уникальный)</span>
+        <input class="input" name="login" required value="{{ form.login.value|default:'' }}">
+        {% if form.login.errors %}<div class="err">{{ form.login.errors.0 }}</div>{% endif %}
+      </label>
+
+      <!-- Поле для пароля -->
+      <label class="field">
+        <span class="field__label">Пароль (минимум 8 символов)</span>
+        <input class="input" name="password" type="password" required>
+        {% if form.password.errors %}<div class="err">{{ form.password.errors.0 }}</div>{% endif %}
+      </label>
+
+      <!-- Поле для ФИО -->
+      <label class="field">
+        <span class="field__label">ФИО (кириллица)</span>
+        <input class="input" name="full_name" required value="{{ form.full_name.value|default:'' }}">
+        {% if form.full_name.errors %}<div class="err">{{ form.full_name.errors.0 }}</div>{% endif %}
+      </label>
+
+      <!-- Поле для телефона -->
+      <label class="field">
+        <span class="field__label">Телефон +7(XXX)-XXX-XX-XX</span>
+        <input class="input" name="phone" required placeholder="+7(999)-111-22-33" value="{{ form.phone.value|default:'' }}">
+        {% if form.phone.errors %}<div class="err">{{ form.phone.errors.0 }}</div>{% endif %}
+      </label>
+
+      <!-- Поле для email -->
+      <label class="field">
+        <span class="field__label">Email</span>
+        <input class="input" name="email" type="email" required value="{{ form.email.value|default:'' }}">
+        {% if form.email.errors %}<div class="err">{{ form.email.errors.0 }}</div>{% endif %}
+      </label>
+
+      <!-- Кнопка отправки формы -->
+      <button class="btn btn--primary" type="submit">Создать аккаунт</button>
+
+      <!-- Ссылка для входа -->
+      <p class="muted">
+        Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a>
+      </p>
+    </form>
+  </section>
+{% endblock %}
