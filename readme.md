@@ -17,6 +17,14 @@ pip install -r requirements.txt
 
 Перед запуском проекта нужно настроить базу данных. Убедитесь, что у вас установлен PostgreSQL. Для создания базы данных и выполнения миграций используйте следующие команды:
 
+DB_NAME=your_db_name
+DB_USER=your_db_user
+DB_PASSWORD=your_db_password
+DB_HOST=localhost
+DB_PORT=5432    
+
+так же вот такой файл .env нужно будет создать и связать с вашей бд
+
 # Создайте базу данных в PostgreSQL
 # Запустите миграции
 python manage.py migrate
@@ -114,11 +122,6 @@ Django Debug Toolbar (опционально, для отладки) — пом�
 pip install django-debug-toolbar 
 
 
-DB_NAME=your_db_name
-DB_USER=your_db_user
-DB_PASSWORD=your_db_password
-DB_HOST=localhost
-DB_PORT=5432    
 
-так же вот такой файл .env нужно будет создать и связать с вашей бд
+
 
