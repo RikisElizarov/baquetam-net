@@ -113,4 +113,14 @@ JavaScript (собственные скрипты) — для интеракти
 
 Django Debug Toolbar (опционально, для отладки) — помогает отслеживать запросы и их время выполнения.
 
-pip install django-debug-toolbar
+
+pip install django-debug-toolbar 
+
+
+DB_NAME=your_db_name
+DB_USER=your_db_user
+DB_PASSWORD=your_db_password
+DB_HOST=localhost
+DB_PORT=5432    
+
+так же вот такой файл .env нужно будет создать и связать с вашей бд
